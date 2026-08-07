@@ -1,0 +1,103 @@
+{
+  "generated_by": "registry/testvectors/gen_vectors.py",
+  "note": "Throwaway deterministic test keys, not real registry identities.",
+  "vectors": [
+    {
+      "name": "identity",
+      "record": {
+        "body": {
+          "endpoints": [
+            "https://frederickandsons.xyz/fifty50"
+          ],
+          "label": "Test Vector Issuer A",
+          "pow": {
+            "algo": "sha256-leading-zeros",
+            "bits": 8,
+            "nonce": "45"
+          },
+          "purpose": "issuer"
+        },
+        "fas_registry": "v1",
+        "id": "75a4b1b97dd129cd4514c849b44837f367ecb760a92677b9157a76ec7eec2073",
+        "issued_at": "2026-07-10T04:22:31.000000Z",
+        "issuer": "did:key:z6MkehRgf7yJbgaGfYsdoAsKdBPE3dj2CYhowQdcjqSJgvVd",
+        "proof": {
+          "algo": "ed25519",
+          "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+          "signature": "cb09b78fd39c8fa7b09cd1cb21e519b0d408aee0f81a6948a9230dc4e95f9b73277299695ee85ebc5a4011251fd47ddbb8426601f92cd5aa97b7eac96d96610d",
+          "signed_over": "fas-registry-record/v1"
+        },
+        "subject": "did:key:z6MkehRgf7yJbgaGfYsdoAsKdBPE3dj2CYhowQdcjqSJgvVd",
+        "type": "identity"
+      }
+    },
+    {
+      "name": "attestation",
+      "record": {
+        "body": {
+          "claim": {
+            "equity_share": "0.334000000000",
+            "model_version_id": "mv_3",
+            "partnership_id": "pk_9"
+          },
+          "refs": [
+            "sha256:ab12cd34"
+          ],
+          "statement": "Test vector attestation: A vouches for B."
+        },
+        "fas_registry": "v1",
+        "id": "c5debabb7722a516941e6422c455d64e00d9f97dce542a87881f5f5b07e309f0",
+        "issued_at": "2026-07-10T04:22:31.000000Z",
+        "issuer": "did:key:z6MkehRgf7yJbgaGfYsdoAsKdBPE3dj2CYhowQdcjqSJgvVd",
+        "proof": {
+          "algo": "ed25519",
+          "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+          "signature": "7d420b41b1c157adff9ed0ae54829e48db9b70ecda63be76d74806dbb253eaefc2e83324aff6bd1f5420cc15da797e877000d4c0c10ba501f14c743d55114708",
+          "signed_over": "fas-registry-record/v1"
+        },
+        "subject": "did:key:z6Mks3B96D2HSijA2uLmVSpqN1SwVxWgowZ4k1RtA64oSMwb",
+        "type": "attestation"
+      }
+    },
+    {
+      "name": "rotation",
+      "record": {
+        "body": {
+          "new_controller": "did:key:z6Mks3B96D2HSijA2uLmVSpqN1SwVxWgowZ4k1RtA64oSMwb"
+        },
+        "fas_registry": "v1",
+        "id": "e4a0affdd97040ed1655aed42f3c9dd386617a269329c3f91dd666522988c1d4",
+        "issued_at": "2026-07-10T04:22:31.000000Z",
+        "issuer": "did:key:z6MkpqCGXKqjtPWDaaAbPH1Tjo4X9F4JfBLv1haXwEysNZK4",
+        "proof": {
+          "algo": "ed25519",
+          "public_key": "9a3360596bc21712c03345a9d4e9f184c0920619ecd4795b063d4f0987cf863f",
+          "signature": "6b3a96d06970e691a02189e6af4dfd7270f38f5cb52b8934641d3ef64bb233ccbfc232674a15ea2b23f7ae2a7b7c9361f7ab18fadec5febf733771a08759b802",
+          "signed_over": "fas-registry-record/v1"
+        },
+        "subject": "did:key:z6MkpqCGXKqjtPWDaaAbPH1Tjo4X9F4JfBLv1haXwEysNZK4",
+        "type": "rotation"
+      }
+    },
+    {
+      "name": "revocation",
+      "record": {
+        "body": {
+          "reason": "key compromise"
+        },
+        "fas_registry": "v1",
+        "id": "f46ef885ec5430341ddc66620554b47ca8e51d270527b41fc4adee5aaa63eb98",
+        "issued_at": "2026-07-10T04:22:31.000000Z",
+        "issuer": "did:key:z6Mks3B96D2HSijA2uLmVSpqN1SwVxWgowZ4k1RtA64oSMwb",
+        "proof": {
+          "algo": "ed25519",
+          "public_key": "bafc71bead3ac5e4b63e9c8216ee71a34aaec65722eedbca728b4e9b3ccce396",
+          "signature": "22fa2b4f16173b25d00286fa69db29c13e0d451247efc59f19c6a55db6b0f97af8914c3b3e1086f7941067ba26233291fcaa679dee1d4b4293daac17e191fc0d",
+          "signed_over": "fas-registry-record/v1"
+        },
+        "subject": "did:key:z6Mks3B96D2HSijA2uLmVSpqN1SwVxWgowZ4k1RtA64oSMwb",
+        "type": "revocation"
+      }
+    }
+  ]
+}
