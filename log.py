@@ -63,8 +63,8 @@ _CHECKPOINT_REQUIRED_KEYS = frozenset({"seq", "head", "ts", "wallet_signature", 
 # actually authenticate anything).
 #
 # Sourced from -- and cross-checked to agree with -- three independent places, none of which is
-# "this file's own say-so": (1) the checkout wallet's own non-secret `public_key` field at
-# /opt/preacher/foundry/data/wallet/checkout-wallet.json (2) wallet_signer.load_signer(), which
+# "this file's own say-so": (1) the checkout wallet's own non-secret `public_key` field in its
+# config file (2) wallet_signer.load_signer(), which
 # re-derives this same value from the seed via xrpl-py and self-verifies the two agree before ever
 # handing back a signer (3) the "registry-log-root" attestation already published + XRPL-cross-
 # signed at /.well-known/attestations.json (`wallet_pubkey_raw`), independently checkable against
@@ -73,9 +73,9 @@ _CHECKPOINT_REQUIRED_KEYS = frozenset({"seq", "head", "ts", "wallet_signature", 
 #
 # Deliberately hardcoded, not loaded from the wallet file at request time: this module's own
 # non-custodial boundary (see module docstring) is that it never reads a wallet seed, and the
-# checkout-wallet.json file co-locates the seed right next to this public field -- so importing
+# wallet's config file also holds secret material alongside this public field -- so importing
 # that file from the read-hot verification path (root() re-reads on every GET /log/root) would add
-# a live runtime dependency on the seed-bearing file for zero benefit over a constant that only
+# a live runtime dependency on a secret-bearing file for zero benefit over a constant that only
 # ever needs to change if the checkout wallet itself is ever rotated (an out-of-band, operator-driven
 # event -- update this constant then, from the same three sources, not from user input).
 CHECKOUT_WALLET_PUBKEY_HEX = "6cdc6c71f432a9fdc159f3b75502a701a279d500bc3bd28b44720f352ac8728f"
