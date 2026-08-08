@@ -8,6 +8,22 @@ Frederick & Sons registry as-is; the write example needs your own instance.
 pip install cryptography
 ```
 
+## 0. Full offline walkthrough — no server, no network
+
+The fastest way to see what the whole chain actually does. [`offline_end_to_end.py`](offline_end_to_end.py)
+runs the entire trust flow against a throwaway local log: generate an identity, mine the PoW stamp,
+sign an identity record and a settlement receipt, verify both offline, append them to a hash-chained
+log, prove one record's Merkle inclusion, prove the log grew append-only (the split-view check), and
+finally tamper with a record and watch verification reject it — every step through the same functions
+the live service uses.
+
+```bash
+python3 examples/offline_end_to_end.py      # from the repo root; needs only `cryptography`
+```
+
+No arguments, no network, nothing left behind. Start here, then use the recipes below against the
+live registry.
+
 ## 1. Verify a live record, offline
 
 Fetch a real signed record from the live registry and check its id, signature, and issuer binding
