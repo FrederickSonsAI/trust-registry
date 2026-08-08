@@ -1,5 +1,7 @@
 # Trust Registry — verification layer
 
+[![tests](https://github.com/FrederickSonsAI/trust-registry/actions/workflows/tests.yml/badge.svg)](https://github.com/FrederickSonsAI/trust-registry/actions/workflows/tests.yml)
+
 The provably-correct core of [Frederick & Sons' Trust Registry](https://frederickandsons.xyz/registry/):
 canonicalization, the tamper-evident hash-chained log, RFC 6962 Merkle proofs, and the standalone
 offline verifier — open, tested, and runnable without trusting anyone's server.
